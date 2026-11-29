@@ -52,6 +52,8 @@ class SourceRegistryTests(unittest.TestCase):
                 "pokedata-standings",
                 "victory-road",
                 "regulation-set-m-d",
+                "metavgc",
+                "pokeos",
             ),
         )
         self.assertNotIn("championsmeta", by_id)
@@ -153,7 +155,7 @@ class SourceRegistryTests(unittest.TestCase):
             {
                 "id": "official-roster-m-d",
                 "display_name": "Regulation M-D Eligible Roster",
-                "priority": 17,
+                "priority": 19,
                 "regulation_id": "regulation-m-d",
                 "temporal_status": "upcoming",
                 "canonical_url": "https://example.com/m-d-roster",

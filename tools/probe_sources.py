@@ -672,6 +672,12 @@ PROBES: dict[str, Callable[[dict[str, Any]], ProbeResult]] = {
         source, url=source["canonical_url"], markers=("PokéBase",)
     ),
     "pokepaste": probe_pokepaste,
+    "metavgc": lambda source: _simple(
+        source, url=source["canonical_url"], markers=("MetaVGC",)
+    ),
+    "pokeos": lambda source: _simple(
+        source, url=source["canonical_url"], markers=("Pokéos", "Pokeos")
+    ),
     "pokedata-events": probe_pokedata_events,
     "pokedata-standings": probe_pokedata_standings,
     "victory-road": lambda source: _simple(

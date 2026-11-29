@@ -33,6 +33,8 @@ Current status:
 | infovgc | `tournament_meta` | <https://infovgc.com/meta> | 1 d | several per day | 200 |
 | LabMaus | `tournament_meta` | <https://labmaus.net/> | 1 d | 24 h tournaments, 2 h top teams, 4 h trending | 200 with fetcher; 403 without headers |
 | Limitless VGC | `tournament_meta` | <https://play.limitlesstcg.com/api/tournaments?game=VGC> | 1 d | 1 h lists, 24 h detail | 200; 76 sampled standings, all with decklists |
+| MetaVGC | `broader_meta` | <https://metavgc.com/cores> | 2 d | 6 h | 200; cores 3-6 |
+| Pokeos | `broader_meta` | <https://www.pokeos.com/champions/battle-data> | 30 d | 24 h; season-gated | 200; season M-6 published |
 | PokeStats.gg | `broader_meta` | <https://pokestats.gg/competitive> | 7 d | monthly | 403 for curl; 200 through webfetch |
 | Smogon Champions Stats | `broader_meta` | <https://www.smogon.com/stats/> | 7 d | monthly | 200; `gen9championsvgc2026regmc` present in 2026-10 |
 | Pikalytics Champions | `supporting_sets` | <https://cdn.pikalytics.com/champions> | 7 d | 24 h | 200 |
@@ -66,6 +68,9 @@ Limitless is the cleanest automated source for 2/3/4 cores. LabMaus publishes 4/
 
 - **Smogon**: monthly Champions chaos files. The current month may lag by one month; say so when it does.
 - **PokeStats**: Showdown ladder snapshots, including Bo3. It is browser/webfetch-friendly but Cloudflare blocks plain CLI clients with HTTP 403. Use Smogon for the automated fallback and label the swap.
+
+- **MetaVGC**: aggregate cores of 3-6 Pokémon with usage, win rate and its own tier score. It is shown side by side and never averaged with infovgc or Limitless.
+- **Pokeos**: ranked battle archive. It publishes rank and sets, not usage percentages, and is only used when its published season matches the active season.
 
 ## Supporting Sets
 

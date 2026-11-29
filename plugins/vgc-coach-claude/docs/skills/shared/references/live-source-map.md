@@ -274,6 +274,54 @@ Fallback if unavailable:
 - Use PokeStats through a browser or webfetch and label the replacement.
 - If no monthly stats exist for the current regulation, say so and keep usage claims directional.
 
+### MetaVGC
+
+Role: `broader_meta`
+Kind: `community`
+Canonical URL: https://metavgc.com/cores
+Freshness: re-check within 2 days; Re-check live before core, win-rate or team claims; the aggregate changes with new events.
+Required evidence fields: `source_id`, `source_url`, `fetched_at`, `claim_type`, `sample_scope`, `freshness_note`
+
+Use for:
+
+- aggregate cores by size (3-6)
+- verification of cores seen in tournament sources
+- featured teams for an upcoming regulation
+
+Do not use for:
+
+- legality or mechanics claims
+- averaging its percentages with infovgc or Limitless
+- single-source prevalence claims
+
+Fallback if unavailable:
+
+- Use infovgc or Limitless cores and label the replacement.
+
+### Pokeos
+
+Role: `broader_meta`
+Kind: `community`
+Canonical URL: https://www.pokeos.com/champions/battle-data
+Freshness: re-check within 14 days; Only use it when its published season matches the active season; re-check the season before every claim.
+Required evidence fields: `source_id`, `source_url`, `fetched_at`, `claim_type`, `sample_scope`, `freshness_note`
+
+Use for:
+
+- ranked battle rank and sets when the published season is current
+- move, item and ability tendencies for a species
+
+Do not use for:
+
+- tournament prevalence claims
+- usage percentages (the site does not publish them)
+- legality or mechanics claims
+- averaging with tournament sources
+
+Fallback if unavailable:
+
+- Hide Pokeos and use Pikalytics or the published sets instead.
+
 ## Supporting Set Sources
 
 ### Pikalytics Champions

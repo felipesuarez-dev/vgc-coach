@@ -1,4 +1,4 @@
-version: "3"
+version: "4"
 summary: "Use these shared live-source roles when researching the current Pokemon Champions meta or making current-field team recommendations. Official sources define legality, roster, calendar, and results; community sources describe the field inside that legal format; event sources verify standings; editorial sources add context."
 usage: "Lock official regulation and roster truth first. Then use tournament_meta and broader_meta for the current field. Use supporting_sets only after the core stack is grounded. Use event_standings for results and team lists. Use editorial_context only for narrative, never for prevalence. A current-field recommendation needs the minimum meta stack; a team-building recommendation also needs the official roster."
 minimum_stack:
@@ -537,3 +537,78 @@ sources:
     fallback_if_unavailable:
       - Keep the current regulation active until the official start timestamp.
       - If the announcement is incomplete, do not infer the missing roster, items, moves, or mechanics.
+
+  - id: metavgc
+    display_name: MetaVGC
+    role: broader_meta
+    source_kind: community
+    canonical_url: https://metavgc.com/cores
+    priority: 17
+    temporal_status: current
+    active_window:
+      start: "2026-09-09T02:00:00Z"
+      end: "2027-03-03T01:59:00Z"
+    allowed_claim_types:
+      - current_snapshot
+      - core_pairs
+      - win_rate
+      - team_lists
+    required_for_minimum_stack: false
+    freshness:
+      max_age_days: 2
+      policy: Re-check live before core, win-rate or team claims; the aggregate changes with new events.
+    required_evidence_fields:
+      - source_id
+      - source_url
+      - fetched_at
+      - claim_type
+      - sample_scope
+      - freshness_note
+    use_for:
+      - aggregate cores by size (3-6)
+      - verification of cores seen in tournament sources
+      - featured teams for an upcoming regulation
+    do_not_use_for:
+      - legality or mechanics claims
+      - averaging its percentages with infovgc or Limitless
+      - single-source prevalence claims
+    fallback_if_unavailable:
+      - Use infovgc or Limitless cores and label the replacement.
+  - id: pokeos
+    display_name: Pokeos
+    role: broader_meta
+    source_kind: community
+    canonical_url: https://www.pokeos.com/champions/battle-data
+    priority: 18
+    temporal_status: current
+    active_window:
+      start: "2026-09-09T02:00:00Z"
+      end: "2027-03-03T01:59:00Z"
+    allowed_claim_types:
+      - ladder_usage
+      - current_snapshot
+      - set_tendencies
+      - move_tendencies
+      - item_tendencies
+      - ability_tendencies
+    required_for_minimum_stack: false
+    freshness:
+      max_age_days: 14
+      policy: Only use it when its published season matches the active season; re-check the season before every claim.
+    required_evidence_fields:
+      - source_id
+      - source_url
+      - fetched_at
+      - claim_type
+      - sample_scope
+      - freshness_note
+    use_for:
+      - ranked battle rank and sets when the published season is current
+      - move, item and ability tendencies for a species
+    do_not_use_for:
+      - tournament prevalence claims
+      - usage percentages (the site does not publish them)
+      - legality or mechanics claims
+      - averaging with tournament sources
+    fallback_if_unavailable:
+      - Hide Pokeos and use Pikalytics or the published sets instead.
